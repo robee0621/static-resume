@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Robert Escurel | Software Engineer</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #334155;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
+        
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a:hover { color: var(--accent); }
+
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h3 {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .profile-img-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent);
+            color: var(--bg-color);
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .btn:hover { background: var(--accent-hover); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .about-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .about-card h3 { margin-bottom: 15px; color: var(--text-primary); }
+        .about-list li { margin-bottom: 8px; color: var(--text-secondary); }
+        .highlight { color: var(--accent); font-weight: bold; }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background: var(--card-bg);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid #334155;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        
+        .project-title { font-size: 1.4rem; font-weight: bold; margin-bottom: 10px; }
+        .project-desc { color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem; }
+        
+        .tech-stack {
+            display: flex;
+            gap: 10px;
+            font-size: 0.8rem;
+            flex-wrap: wrap;
+        }
+        
+        .tech-item {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .edu-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .edu-school { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
+        .edu-year { color: var(--text-secondary); margin-bottom: 15px; display: block; }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">JRE.dev</div>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#education">Education</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container hero-content">
+            <div class="profile-img-container">
+                <img src="474182483_3095939747232594_5620646098540794153_n.jpg" alt="John Robert Escurel">
+            </div>
+            <h1>John Robert Escurel</h1>
+            <h3>4th Year Computer Science Student</h3>
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                Aspiring Software Engineer passionate about building scalable web applications and solving complex algorithmic problems.
+            </p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Personal Insights</h3>
+                    <ul class="about-list">
+                        <li><span class="highlight">Motto:</span> "Code is poetry, logic is art."</li>
+                        <li><span class="highlight">Inspiration:</span> Dennis Ritchie & The Open Source Community.</li>
+                        <li><span class="highlight">Greatest Fear:</span> Infinite loops in production databases.</li>
+                        <li><span class="highlight">Bucket List:</span> Contribute to the Linux Kernel, Visit Silicon Valley, Deploy a SAAS product.</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h3>Strengths & Weaknesses</h3>
+                    <ul class="about-list">
+                        <li><span class="highlight">Strength:</span> Adaptability to new tech stacks.</li>
+                        <li><span class="highlight">Strength:</span> Strong analytical debugging skills.</li>
+                        <li><span class="highlight">Weakness:</span> Perfectionism (I sometimes over-optimize code).</li>
+                        <li><span class="highlight">Weakness:</span> Public Speaking (Working on it!).</li>
+                    </ul>
+                </div>
+
+                <div class="about-card">
+                    <h3>Talents & Interests</h3>
+                    <ul class="about-list">
+                        <li><span class="highlight">Talents:</span> Algorithm optimization, Rapid prototyping.</li>
+                        <li><span class="highlight">Interests:</span> Artificial Intelligence, System Architecture, UI/UX Design.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Arsenal</h2>
+            <div class="skills-container">
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">Java</div>
+                <div class="skill-tag">JavaScript (ES6+)</div>
+                <div class="skill-tag">HTML5 & CSS3</div>
+                <div class="skill-tag">MySQL</div>
+                <div class="skill-tag">PHP</div>
+                <div class="skill-tag">Git & GitHub</div>
+                <div class="skill-tag">React.js</div>
+                <div class="skill-tag">Node.js</div>
+                <div class="skill-tag">VS Code</div>
+                <div class="skill-tag">Figma</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <div class="project-title">SecureHealth: Hospital Mgmt System</div>
+                    <p class="project-desc">
+                        A comprehensive patient record management system designed for small clinics. Features include role-based authentication, appointment scheduling, and encrypted patient data storage. Developed for Software Engineering 2.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-item">Java</span>
+                        <span class="tech-item">MySQL</span>
+                        <span class="tech-item">JavaFX</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">Cavite Explorer</div>
+                    <p class="project-desc">
+                        A tourism promotion website highlighting the heritage sites of Cavite. Includes an interactive map, user reviews, and a blog section. Focused on responsive design and semantic HTML.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-item">HTML/CSS</span>
+                        <span class="tech-item">JavaScript</span>
+                        <span class="tech-item">Bootstrap</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-title">PathFinder Visualizer</div>
+                    <p class="project-desc">
+                        An interactive tool to visualize pathfinding algorithms (Dijkstra, A*). Users can draw walls and start/end points to see how the algorithm traverses nodes in real-time.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-item">Python</span>
+                        <span class="tech-item">PyGame</span>
+                        <span class="tech-item">Algorithms</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="edu-card">
+                <div class="edu-school">Emilio Aguinaldo College - Cavite</div>
+                <span class="edu-year">Bachelor of Science in Computer Science | Expected Graduation: 2026</span>
+                <p style="color: var(--text-secondary); margin-top: 15px;">
+                    <strong>Relevant Coursework:</strong> Data Structures & Algorithms, Software Engineering, Database Management Systems, Web Development.
+                </p>
+                <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #334155;">
+                    <strong>Certifications:</strong>
+                    <br>
+                    <span style="color: var(--accent);">• Introduction to Python (Coursera)</span><br>
+                    <span style="color: var(--accent);">• AWS Cloud Practitioner (In Progress)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 John Robert Escurel. All Rights Reserved.</p>
+            <p>Contact: johnrobert.escurel.cvt@eac.edu.ph | GitHub: github.com/robee0621</p>
+        </div>
+    </footer>
+
+</body>
+</html>
